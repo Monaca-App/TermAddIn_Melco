@@ -17,7 +17,7 @@
 
 **TermAddIn_Melco** は、Excel 総合通信アドイン **TermAddIn** 上で動作する ** 三菱電機 MELSEC 計算機リンク通信専用エクステンション（機能ドメイン単一 DLL）** です。
 
-三菱電機製シーケンサ（MELSEC-Q / L / iQ-R / A / FX シリーズ）とのシリアル通信（RS-232C / RS-422 / RS-485）およびイーサネット計算機リンク通信を Excel ワークシート上から完全自動化します。
+三菱電機製シーケンサ（MELSEC-Q / L / iQ-R / A / FX シリーズ）とのシリアル計算機リンク通信（RS-232C / RS-422 / RS-485）を Excel ワークシート上から完全自動化します。
 
 VBA マクロを一切記述することなく、 **標準の `.xlsx`（マクロ無効ブック）形式のままで MELSEC 内部デバイス（Dレジスタ、X入力、Y出力、Mリレー等）のビット・ワード単位の一括読出・書込、サムチェック自動計算・照合** が安全に実行できます。
 
@@ -56,9 +56,9 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
 | **`Melsec_ReadWord`** | `Melsec_ReadWord, "<デバイス>", "<点数>", "<格納先>", "[DEC/HEX]", "[局番]"` | ワードデバイス（D, W, R 等）の一括読み出し | [詳細説明](./Manual/Melco/Melsec_ReadWord.Md) |
-| **`Melsec_WriteWord`** | `Melsec_WriteWord, "<デバイス>", "<書込値>", "[DEC/HEX]", "[局番]"` | ワードデバイス（D, W, R 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteWord.Md) |
+| **`Melsec_WriteWord`** | `Melsec_WriteWord, "<デバイス>", "<点数>", "<書込値>", "[局番]"` | ワードデバイス（D, W, R 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteWord.Md) |
 | **`Melsec_ReadBit`** | `Melsec_ReadBit, "<デバイス>", "<点数>", "<格納先>", "[局番]"` | ビットデバイス（X, Y, M, L, F, V 等）の一括読み出し | [詳細説明](./Manual/Melco/Melsec_ReadBit.Md) |
-| **`Melsec_WriteBit`** | `Melsec_WriteBit, "<デバイス>", "<ビット列>", "[局番]"` | ビットデバイス（Y, M, L, B 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteBit.Md) |
+| **`Melsec_WriteBit`** | `Melsec_WriteBit, "<デバイス>", "<点数>", "<ビット列>", "[局番]"` | ビットデバイス（Y, M, L, B 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteBit.Md) |
 | **`Melsec_Loopback`** | `Melsec_Loopback, "<テスト文字列>", "[格納先]", "[局番]"` | シーケンサ通信回線の折り返し通信診断（ループバックテスト `BT`） | [詳細説明](./Manual/Melco/Melsec_Loopback.Md) |
 
 ### 回線制御・通信条件設定コマンド（3 コマンド）
@@ -88,7 +88,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須アドイン** | [TermAddIn](https://github.com/Monaca-App/TermAddIn) (Excel VSTO アドイン) |
-| **対象 PLC** | 三菱電機 MELSEC-Q / L / iQ-R / A / FX シリーズ（計算機リンク / シリアルコミュニケーションユニット / 内蔵 Ethernet） |
+| **対象 PLC** | 三菱電機 MELSEC-Q / L / iQ-R / A / FX シリーズ（計算機リンク / シリアルコミュニケーションユニット） |
 | **インターフェース** | RS-232C, RS-422, RS-485, USB 仮想 COM ポート, [c2c](https://github.com/Monaca-App/c2c) 仮想ヌルモデムポート |
 | **対応プロトコル** | MELSEC 計算機リンク プロトコル 1 〜 5（形式 1 / 形式 2 / 形式 3 / 形式 4 / 形式 5） |
 
@@ -146,16 +146,16 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 ,SEQUENCE, 090, Exit
 ```
 
-### 同梱サンプルマクロ・AI自動生成プロンプト集（形式 1 〜 形式 5）
-計算機リンクの全 5 形式それぞれに対応した動作確認用マクロスクリプト（CSV）および AI 自動生成プロンプトが **`Sample/Melco/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Melco\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+### 同梱サンプル資材（形式 1 〜 形式 5：マクロ・Excel ブック・TermEmulator プロファイル・AI自動生成プロンプト）
+計算機リンクの全 5 形式それぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想 PLC プロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Melco/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Melco\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
-| プロトコル形式 | サンプルマクロ（Shift-JIS CSV） | AI 自動生成プロンプト |
-| :--- | :--- | :--- |
-| **形式 1** （対話＋サムチェック） | [`Sample/Melco/Melco_P1.csv`](./Sample/Melco/Melco_P1.csv) | [`Sample/Melco/Melco_P1_prompt.md`](./Sample/Melco/Melco_P1_prompt.md) |
-| **形式 2** （対話・サムチェックなし） | [`Sample/Melco/Melco_P2.csv`](./Sample/Melco/Melco_P2.csv) | [`Sample/Melco/Melco_P2_prompt.md`](./Sample/Melco/Melco_P2_prompt.md) |
-| **形式 3** （CR/LF終端・サムチェックなし） | [`Sample/Melco/Melco_P3.csv`](./Sample/Melco/Melco_P3.csv) | [`Sample/Melco/Melco_P3_prompt.md`](./Sample/Melco/Melco_P3_prompt.md) |
-| **形式 4** （CR/LF終端＋サムチェック） | [`Sample/Melco/Melco_P4.csv`](./Sample/Melco/Melco_P4.csv) | [`Sample/Melco/Melco_P4_prompt.md`](./Sample/Melco/Melco_P4_prompt.md) |
-| **形式 5** （高速バイナリ通信） | [`Sample/Melco/Melco_P5.csv`](./Sample/Melco/Melco_P5.csv) | [`Sample/Melco/Melco_P5_prompt.md`](./Sample/Melco/Melco_P5_prompt.md) |
+| プロトコル形式 | サンプルマクロ（Shift-JIS CSV） | 実行用 Excel ブック（.xlsx） | TermEmulator プロファイル（.temu.xml） | AI 自動生成プロンプト |
+| :--- | :--- | :--- | :--- | :--- |
+| **形式 1** （対話＋サムチェック） | [`Sample/Melco/Melco_P1.csv`](./Sample/Melco/Melco_P1.csv) | [`Sample/Melco/Melco_P1.xlsx`](./Sample/Melco/Melco_P1.xlsx) | [`Sample/Melco/Melco_P1.temu.xml`](./Sample/Melco/Melco_P1.temu.xml) | [`Sample/Melco/Melco_P1_prompt.md`](./Sample/Melco/Melco_P1_prompt.md) |
+| **形式 2** （対話・サムチェックなし） | [`Sample/Melco/Melco_P2.csv`](./Sample/Melco/Melco_P2.csv) | [`Sample/Melco/Melco_P2.xlsx`](./Sample/Melco/Melco_P2.xlsx) | [`Sample/Melco/Melco_P2.temu.xml`](./Sample/Melco/Melco_P2.temu.xml) | [`Sample/Melco/Melco_P2_prompt.md`](./Sample/Melco/Melco_P2_prompt.md) |
+| **形式 3** （CR/LF終端・サムチェックなし） | [`Sample/Melco/Melco_P3.csv`](./Sample/Melco/Melco_P3.csv) | [`Sample/Melco/Melco_P3.xlsx`](./Sample/Melco/Melco_P3.xlsx) | [`Sample/Melco/Melco_P3.temu.xml`](./Sample/Melco/Melco_P3.temu.xml) | [`Sample/Melco/Melco_P3_prompt.md`](./Sample/Melco/Melco_P3_prompt.md) |
+| **形式 4** （CR/LF終端＋サムチェック） | [`Sample/Melco/Melco_P4.csv`](./Sample/Melco/Melco_P4.csv) | [`Sample/Melco/Melco_P4.xlsx`](./Sample/Melco/Melco_P4.xlsx) | [`Sample/Melco/Melco_P4.temu.xml`](./Sample/Melco/Melco_P4.temu.xml) | [`Sample/Melco/Melco_P4_prompt.md`](./Sample/Melco/Melco_P4_prompt.md) |
+| **形式 5** （高速バイナリ通信） | [`Sample/Melco/Melco_P5.csv`](./Sample/Melco/Melco_P5.csv) | [`Sample/Melco/Melco_P5.xlsx`](./Sample/Melco/Melco_P5.xlsx) | [`Sample/Melco/Melco_P5.temu.xml`](./Sample/Melco/Melco_P5.temu.xml) | [`Sample/Melco/Melco_P5_prompt.md`](./Sample/Melco/Melco_P5_prompt.md) |
 
 ---
 
@@ -173,7 +173,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,000** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=melco) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_Melco.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_Melco.License`（設定ファイル `Setting.xml` と同階層）
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_Melco.License`（デスクトップ上の `Monaca` フォルダ内の `License` フォルダへ配置。フォルダが無い場合は新規作成してください。従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識されます）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---

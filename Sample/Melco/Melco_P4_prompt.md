@@ -10,14 +10,14 @@
 ## 📚 1. 参照ドキュメントおよび準拠規格
 
 1. **システム文法・構文規約（最優先遵守）**
-   * `Manual/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
+   * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（Melco 専用コマンドセット）**
-   * `Manual/TermAddIn/Melco/Melsec_Mode.Md`（MELSEC 計算機リンク通信条件・プロトコル形式設定）
-   * `Manual/TermAddIn/Melco/Melsec_Open.Md` / `Manual/TermAddIn/Melco/Melsec_Close.Md`（MELSEC 通信回線接続・切断）
-   * `Manual/TermAddIn/Melco/Melsec_P4s_S.Md`（MELSEC プロトコル4 コマンド送信）
-   * `Manual/TermAddIn/Melco/Melsec_Res_P4s_R.Md`（MELSEC プロトコル4 応答受信）
-   * `Manual/Core/Sequence/Judge.Md`（比較判定・条件分岐制御）
-   * `Manual/Core/Sequence/Jump.Md` / `Manual/Core/Param/Exit.Md`（無条件ジャンプ・終了制御）
+   * `Manual/Apr/TermAddIn/Melco/Melsec_Mode.Md`（MELSEC 計算機リンク通信条件・プロトコル形式設定）
+   * `Manual/Apr/TermAddIn/Melco/Melsec_Open.Md` / `Manual/Apr/TermAddIn/Melco/Melsec_Close.Md`（MELSEC 通信回線接続・切断）
+   * `Manual/Apr/TermAddIn/Melco/Melsec_P4s_S.Md`（MELSEC プロトコル4 コマンド送信）
+   * `Manual/Apr/TermAddIn/Melco/Melsec_Res_P4s_R.Md`（MELSEC プロトコル4 応答受信）
+   * `Manual/Apr/Core/Sequence/Judge.Md`（比較判定・条件分岐制御）
+   * `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Param/Exit.Md`（無条件ジャンプ・終了制御）
 3. **対象通信仕様**
    * 制御対象: 三菱電機 MELSEC シーケンサ（計算機リンク 形式4 通信・QnA互換3Cフレーム）
    * 通信パラメータ: ボーレート 57600 bps、パリティ Odd (O)、データ長 8 bit、ストップビット 1 bit、フロー制御 NONE
@@ -36,9 +36,9 @@
 2. **HEADER を含む電文フレームの完全機能別パラメータ分離と `List` 選択化（最重要仕様）**
    * ヘッダ情報（`"F90000FF00"`）を一括りの文字列として扱わず、プロトコル規格に準拠して各 2 桁の機能要素へ完全に分離して `PARAM` 定義してください。また、 **サブヘッダ・コマンド・サブコマンド・デバイス種別・通信条件など、プロトコル規格により取り得る文字列が決まっている項目は必ず `List` 型で定義** し、ドロップダウンから選択できるようにしてください。
      * **サブヘッダ (`SUB_HEADER`)**: QnA互換フレーム識別子（`List`, 初期値 `"F9"`, 追加選択肢 `"F8"`）
-     * **局番号 (`STATION_NO`)**: 通信相手局番（`Text`, `"00"`）
-     * **ネットワーク番号 (`NET_NO`)**: 自局ネットワーク番号（`Text`, `"00"`）
-     * **PC番号 (`PC_NO`)**: 自局CPU PC番号（`Text`, `"FF"`）
+     * **局番号 (`STATION_NO`)**: 通信相手局番（`List`, 初期値 `""`、代表値 `"00"`, `"01"`, `"02"`, `"03"`）
+     * **ネットワーク番号 (`NET_NO`)**: 自局ネットワーク番号（`List`, 初期値 `""`、代表値 `"00"`, `"01"`, `"02"`）
+     * **PC番号 (`PC_NO`)**: 自局CPU PC番号（`List`, 初期値 `""`、代表値 `"FF"`, `"00"`, `"01"`, `"02"`）
      * **要求先ユニットI/O (`UNIT_IO`)**: 要求先ユニットI/O番号（`Text`, `"00"`）
    * さらにコマンド部・データ部もすべて機能ごとに分離してください。
      * **コマンド (`CMD_READ`, `CMD_WRITE`)**: 読出（`List`, `"0401"`, `"0403"`）/ 書込（`List`, `"1401"`, `"1402"`）
@@ -55,7 +55,9 @@
 
 4. **PARAM 定義における命名規則および「表示名」「初期値」の省略完全禁止**
    * 書式: `,PARAM, [パラメータキー], [データ型], [表示名], [初期値], [追加選択肢...]`
-   * データ型は `Text`, `List`, `Range`, `Value`（または `Number`）, `Label`, `Work` の6種類のみ使用可能です。
+   * データ型は `Text`, `List`, `Range`, `Number`, `Label`, `Work` の6種類のみ使用可能です。
+   * **【制限事項】`List` 選択肢内のカンマ `,` 禁止と回避策**: Excel のデータ入力規則（リスト生成）の制限により、`,`（カンマ）を含む文字列を `List` パラメータの選択肢にしてはなりません。実コマンド引数等に `,` を含む候補を切り替える場合は、カンマを含まない **分かりやすい識別子（ラベル）のリスト** を定義し、シーケンス内の **`Judge` 分岐** によって実際のカンマ付き文字列を直接埋め込んで回避してください。
+   * **【必須規約】コマンド命名規則（重複エラー防止）**: Term は `COMMAND` 名単体でグローバル登録するため、複数スクリプト併用時の「コマンドが重複しています」エラーを防ぐ目的で、すべての `COMMAND` 名は必ず **`<プロトコル/機器略称>_<操作名>`** 形式で一意に命名してください（`INIT` / `CLOSE` / `PORT_OPEN` / `PORT_CLOSE` 等の汎用単体名は禁止。`Param_Set` / `Param_Add` / `Call` の対象コマンド名も完全一致させること）。
    * **いかなるデータ型であっても、第5フィールド（表示名）および第6フィールド（初期値）の省略は絶対禁止** です（4フィールド以下で記述すると `IndexOutOfRangeException` が発生します）。初期値が空の場合は必ず `""` を明記してください。
 
 5. **COMMAND ブロック配下での行末コメント禁止**
@@ -83,26 +85,27 @@
 
 以下の 6 つの独立した `COMMAND` ブロックを実装してください。すべての送受信ステップで機能別分離パラメータを使用します。
 
-### ① 通信ポート接続：`COMMAND, "PORT_OPEN"`
+### ① 通信ポート接続：`COMMAND, "MELCO_P4_PORT_OPEN"`
 * **目的**: MELSEC 計算機リンク通信条件（ボーレート・パリティ・データ長・ストップビット・フロー制御）を `List` パラメータから選択設定し、プロトコル形式 `P4` で MELSEC 通信回線を接続オープンする。
 * **パラメータ定義（`List` 選択式）**:
-  * `BAUD` (`List`, `"ボーレート"`, `"57600"`, `"9600"`, `"19200"`, `"38400"`, `"115200"`)
-  * `PARITY` (`List`, `"パリティ"`, `"O"`, `"E"`, `"N"`)
-  * `DATA_BITS` (`List`, `"データ長"`, `"8"`, `"7"`)
-  * `STOP_BITS` (`List`, `"ストップビット"`, `"1"`, `"2"`)
-  * `FLOW_CTRL` (`List`, `"フロー制御"`, `"NONE"`, `"RTSCTS"`, `"XONXOFF"`)
+  * `PORT_NAME` (`List`, `"COMポート"`, `""`, `"COM1"`, `"COM3"`, `"COM10"`, `"COM20"`)
+  * `BAUD` (`List`, `"ボーレート"`, `""`, `"9600"`, `"19200"`, `"38400"`, `"57600"`, `"115200"`)
+  * `PARITY` (`List`, `"パリティ"`, `""`, `"N"`, `"E"`, `"O"`)
+  * `DATA_BITS` (`List`, `"データ長"`, `""`, `"8"`, `"7"`)
+  * `STOP_BITS` (`List`, `"ストップビット"`, `""`, `"1"`, `"2"`)
+  * `FLOW_CTRL` (`List`, `"フロー制御"`, `""`, `"NONE"`, `"RTSCTS"`, `"XONXOFF"`)
 * **シーケンス手順**:
   1. ステップ 10: `Melsec_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "P4"`
-  2. ステップ 20: `Melsec_Open`
+  2. ステップ 20: `Melsec_Open, "$PORT_NAME$"`
   3. ステップ 30: `Exit`
 
-### ② 読み出し開始・初期確認：`COMMAND, "READ_START", ON`
+### ② 読み出し開始・初期確認：`COMMAND, "MELCO_P4_READ_START", ON`
 * **目的**: シーケンサとの初期ハンドシェイクを行い、指定デバイスの状態確認（`0x0000`）および制御コマンド送信に対する ACK 応答を検証する。
 * **パラメータ定義（完全機能別分離）**:
   * `SUB_HEADER` (`List`, `"サブヘッダ"`, `"F9"`, `"F8"`)
-  * `STATION_NO` (`Text`, `"局番号"`, `"00"`)
-  * `NET_NO` (`Text`, `"ネットワーク番号"`, `"00"`)
-  * `PC_NO` (`Text`, `"PC番号"`, `"FF"`)
+  * `STATION_NO` (`List`, `"局番号"`, `""`, `"00"`, `"01"`, `"02"`, `"03"`)
+  * `NET_NO` (`List`, `"ネットワーク番号"`, `""`, `"00"`, `"01"`, `"02"`)
+  * `PC_NO` (`List`, `"PC番号"`, `""`, `"FF"`, `"00"`, `"01"`, `"02"`)
   * `UNIT_IO` (`Text`, `"要求先ユニットI/O"`, `"00"`)
   * `CMD_READ` (`List`, `"読出コマンド"`, `"0401"`, `"0403"`)
   * `CMD_WRITE` (`List`, `"書込コマンド"`, `"1401"`, `"1402"`)
@@ -114,22 +117,22 @@
   * `VAL_INIT_CTRL` (`Text`, `"初期確認設定値"`, `"0004"`)
   * `STATUS` (`Work`, `"判定結果"`, `""`)
 * **シーケンス手順**:
-  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_READ$$SUBCMD$$DEV_TYPE$$ADDR_STATUS$$POINTS$"` （状態読出要求）
-  2. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$", "$POINTS$", "STATUS"` （状態データ受信）
+  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_STATUS$", "$POINTS$"` （状態読出要求）
+  2. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "STATUS"` （状態データ受信）
   3. ステップ 30: `Judge, EQU, "$STATUS$", "0x0000", #ERR_EXIT#` （正常値 0x0000 でなければエラー終了）
-  4. ステップ 40: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_INIT_CTRL$"` （初期制御値書込）
+  4. ステップ 40: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_INIT_CTRL$"` （初期制御値書込）
   5. ステップ 50: `Melsec_Res_P4s_R, "ACK", "DUMMY", "STATUS"` （ACK 応答確認）
   6. ステップ 60: `Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#` （ACK でなければエラー終了）
   7. ステップ 70: `Exit` （正常終了）
   8. ステップ `#ERR_EXIT#`: `Exit` （異常終了）
 
-### ③ 数値データ読み出し：`COMMAND, "NUM_READ", "RESULT_DATA"`
+### ③ 数値データ読み出し：`COMMAND, "MELCO_P4_NUM_READ", "RESULT_DATA"`
 * **目的**: パラメータで指定されたデバイスアドレスから数値データを読み出してセル（`RESULT_DATA`）へ展開し、サムチェック異常（`ERROR_SUMCHECK`）発生時には復旧コマンド送信と再試行を行う。
 * **パラメータ定義（完全機能別分離）**:
   * `SUB_HEADER` (`List`, `"サブヘッダ"`, `"F9"`, `"F8"`)
-  * `STATION_NO` (`Text`, `"局番号"`, `"00"`)
-  * `NET_NO` (`Text`, `"ネットワーク番号"`, `"00"`)
-  * `PC_NO` (`Text`, `"PC番号"`, `"FF"`)
+  * `STATION_NO` (`List`, `"局番号"`, `""`, `"00"`, `"01"`, `"02"`, `"03"`)
+  * `NET_NO` (`List`, `"ネットワーク番号"`, `""`, `"00"`, `"01"`, `"02"`)
+  * `PC_NO` (`List`, `"PC番号"`, `""`, `"FF"`, `"00"`, `"01"`, `"02"`)
   * `UNIT_IO` (`Text`, `"要求先ユニットI/O"`, `"00"`)
   * `CMD_READ` (`List`, `"読出コマンド"`, `"0401"`, `"0403"`)
   * `CMD_WRITE` (`List`, `"書込コマンド"`, `"1401"`, `"1402"`)
@@ -139,24 +142,32 @@
   * `POINTS` (`Text`, `"読出点数"`, `"0001"`)
   * `ADDR_CTRL` (`Text`, `"復旧制御アドレス"`, `"007FFF"`)
   * `VAL_RECOVERY` (`Text`, `"復旧制御設定値"`, `"0002"`)
+  * `TIMESTAMP_EN` (`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`)
   * `RESULT_DATA` (`Range`, `"読出データ結果"`, `""`)
+  * `RAW_VAL` (`Work`, `"受信ワーク値"`, `""`)
 * **シーケンス手順**:
-  1. ステップ `#RETRY#`: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_READ$$SUBCMD$$DEV_TYPE$$DEV_ADDR$$POINTS$"` （データ読出要求）
-  2. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$", "$POINTS$", "RESULT_DATA", "%X"` （16進データ受信・結果展開）
-  3. ステップ 30: `Judge, NEQ, "$RESULT_DATA$", "ERROR_SUMCHECK", #RETRY_FAIL#` （サムチェック異常時は復旧へ）
-  4. ステップ 40: `Exit` （正常終了）
-  5. ステップ `#RETRY_FAIL#`: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_RECOVERY$"` （復旧制御値書込）
-  6. ステップ 60: `Melsec_Res_P4s_R, "ACK", "DUMMY", "RESULT_DATA"` （ACK 応答確認）
-  7. ステップ 70: `Judge, EQU, "$RESULT_DATA$", "ACK", #RETRY#` （ACK 受信時は再送 `#RETRY#` へ）
+  1. ステップ 5: `Time_Stamp, $TIMESTAMP_EN$` （タイムスタンプ有効/無効切替）
+  2. ステップ `#RETRY#`: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"` （データ読出要求）
+  3. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "RAW_VAL", "%X"` （一時 Work 変数格納）
+  4. ステップ 30: `Judge, NEQ, "$RAW_VAL$", "ERROR_SUMCHECK", #RETRY_FAIL#` （サムチェック異常時は復旧へ）
+  5. ステップ 32: `Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#`
+  6. ステップ 34: `Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"` （タイムスタンプ付き列分離出力）
+  7. ステップ 36: `Jump, #FINISH#`
+  8. ステップ #PARSE_NO_TS#: `Set_Data, "RESULT_DATA", "R:%s", "%s"` （タイムスタンプなし出力）
+  9. ステップ #FINISH#: `Time_Stamp, false`
+  10. ステップ 40: `Exit` （正常終了）
+  5. ステップ `#RETRY_FAIL#`: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"` （復旧制御値書込）
+  12. ステップ 60: `Melsec_Res_P4s_R, "ACK", "DUMMY", "RAW_VAL"` （ACK 応答確認）
+  13. ステップ 70: `Judge, EQU, "$RAW_VAL$", "ACK", #RETRY#` （ACK 受信時は再送 `#RETRY#` へ）
   8. ステップ 80: `Exit` （復旧不能時終了）
 
-### ④ レジスタ一括読み出し：`COMMAND, "REG_READ", "RESULT_DATA"`
+### ④ レジスタ一括読み出し：`COMMAND, "MELCO_P4_REG_READ", "RESULT_DATA"`
 * **目的**: 指定レジスタ群からデータを一括読み出しし、連続データとして結果変数へ格納する。
 * **パラメータ定義（完全機能別分離）**:
   * `SUB_HEADER` (`List`, `"サブヘッダ"`, `"F9"`, `"F8"`)
-  * `STATION_NO` (`Text`, `"局番号"`, `"00"`)
-  * `NET_NO` (`Text`, `"ネットワーク番号"`, `"00"`)
-  * `PC_NO` (`Text`, `"PC番号"`, `"FF"`)
+  * `STATION_NO` (`List`, `"局番号"`, `""`, `"00"`, `"01"`, `"02"`, `"03"`)
+  * `NET_NO` (`List`, `"ネットワーク番号"`, `""`, `"00"`, `"01"`, `"02"`)
+  * `PC_NO` (`List`, `"PC番号"`, `""`, `"FF"`, `"00"`, `"01"`, `"02"`)
   * `UNIT_IO` (`Text`, `"要求先ユニットI/O"`, `"00"`)
   * `CMD_READ` (`List`, `"読出コマンド"`, `"0401"`, `"0403"`)
   * `CMD_WRITE` (`List`, `"書込コマンド"`, `"1401"`, `"1402"`)
@@ -166,24 +177,32 @@
   * `POINTS` (`Text`, `"読出点数"`, `"0001"`)
   * `ADDR_CTRL` (`Text`, `"復旧制御アドレス"`, `"007FFF"`)
   * `VAL_RECOVERY` (`Text`, `"復旧制御設定値"`, `"0002"`)
+  * `TIMESTAMP_EN` (`List`, `"タイムスタンプ付加"`, `"false"`, `"true"`)
   * `RESULT_DATA` (`Range`, `"レジスタデータ"`, `""`)
+  * `RAW_VAL` (`Work`, `"受信ワーク値"`, `""`)
 * **シーケンス手順**:
-  1. ステップ `#READ_START#`: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_READ$$SUBCMD$$DEV_TYPE$$DEV_ADDR$$POINTS$"`
-  2. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$", "$POINTS$", "RESULT_DATA", "%X"`
-  3. ステップ 30: `Judge, NEQ, "$RESULT_DATA$", "ERROR_SUMCHECK", #ERR_RECOVERY#`
-  4. ステップ 40: `Exit`
-  5. ステップ `#ERR_RECOVERY#`: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_RECOVERY$"`
-  6. ステップ 60: `Melsec_Res_P4s_R, "ACK", "DUMMY", "RESULT_DATA"`
-  7. ステップ 70: `Judge, EQU, "$RESULT_DATA$", "ACK", #READ_START#`
+  1. ステップ 5: `Time_Stamp, $TIMESTAMP_EN$`
+  2. ステップ `#READ_START#`: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"`
+  3. ステップ 20: `Melsec_Res_P4s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "RAW_VAL", "%X"`
+  4. ステップ 30: `Judge, NEQ, "$RAW_VAL$", "ERROR_SUMCHECK", #ERR_RECOVERY#`
+  5. ステップ 32: `Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#`
+  6. ステップ 34: `Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"`
+  7. ステップ 36: `Jump, #FINISH#`
+  8. ステップ `#PARSE_NO_TS#`: `Set_Data, "RESULT_DATA", "R:%s", "%s"`
+  9. ステップ `#FINISH#`: `Time_Stamp, false`
+  10. ステップ 40: `Exit`
+  5. ステップ `#ERR_RECOVERY#`: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"`
+  12. ステップ 60: `Melsec_Res_P4s_R, "ACK", "DUMMY", "RAW_VAL"`
+  13. ステップ 70: `Judge, EQU, "$RAW_VAL$", "ACK", #READ_START#`
   8. ステップ 80: `Exit`
 
-### ⑤ 読み出し終了・復旧：`COMMAND, "READ_END", ON`
+### ⑤ 読み出し終了・復旧：`COMMAND, "MELCO_P4_READ_END", ON`
 * **目的**: データ読み出し処理を完了し、シーケンサの状態を通常動作モードへ安全に復旧する。
 * **パラメータ定義（完全機能別分離）**:
   * `SUB_HEADER` (`List`, `"サブヘッダ"`, `"F9"`, `"F8"`)
-  * `STATION_NO` (`Text`, `"局番号"`, `"00"`)
-  * `NET_NO` (`Text`, `"ネットワーク番号"`, `"00"`)
-  * `PC_NO` (`Text`, `"PC番号"`, `"FF"`)
+  * `STATION_NO` (`List`, `"局番号"`, `""`, `"00"`, `"01"`, `"02"`, `"03"`)
+  * `NET_NO` (`List`, `"ネットワーク番号"`, `""`, `"00"`, `"01"`, `"02"`)
+  * `PC_NO` (`List`, `"PC番号"`, `""`, `"FF"`, `"00"`, `"01"`, `"02"`)
   * `UNIT_IO` (`Text`, `"要求先ユニットI/O"`, `"00"`)
   * `CMD_READ` (`List`, `"読出コマンド"`, `"0401"`, `"0403"`)
   * `CMD_WRITE` (`List`, `"書込コマンド"`, `"1401"`, `"1402"`)
@@ -195,26 +214,27 @@
   * `VAL_FINISH_1` (`Text`, `"終了処理設定値1"`, `"0001"`)
   * `VAL_RESET` (`Text`, `"復旧初期設定値"`, `"0000"`)
   * `STATUS` (`Work`, `"判定結果"`, `""`)
+  * `RETRY_CNT` (`Work`, `"ポーリング回数"`, `"0"`)
 * **シーケンス手順**:
-  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_FINISH_1$"`
+  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_FINISH_1$"`
   2. ステップ 20: `Melsec_Res_P4s_R, "ACK", "DUMMY", "STATUS"`
   3. ステップ 30: `Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#`
-  4. ステップ `#CHECK_LOOP#`: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_READ$$SUBCMD$$DEV_TYPE$$ADDR_STATUS$$POINTS$"`
-  5. ステップ 50: `Melsec_Res_P4s_R, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$", "$POINTS$", "STATUS"`
-  6. ステップ 60: `Judge, EQU, "$STATUS$", "0x0001", #CHECK_LOOP#` （0x0001 になるまで再送ループ）
-  7. ステップ 70: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_RESET$"`
+  4. ステップ `#CHECK_LOOP#`: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_STATUS$", "$POINTS$"`
+  5. ステップ 50: `Melsec_Res_P4s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "STATUS"`
+  6. ステップ 60: `Judge, EQU, "$STATUS$", "0x0001", #CHECK_RETRY#` ➔ 一致時は #SEND_RESET# へジャンプ。不一致時は Param_Add (RETRY_CNT +1) → Judge, LT, $RETRY_CNT$, 5, #ERR_EXIT# → Wait, 100 → Jump, #CHECK_LOOP#（最大 5 回で安全終了し無限ループ防止）
+  7. ステップ 70: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"`
   8. ステップ 80: `Melsec_Res_P4s_R, "ACK", "DUMMY", "STATUS"`
   9. ステップ 90: `Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#`
   10. ステップ 100: `Exit`
   11. ステップ `#ERR_EXIT#`: `Exit`
 
-### ⑥ 通信ポート切断：`COMMAND, "PORT_CLOSE"`
+### ⑥ 通信ポート切断：`COMMAND, "MELCO_P4_PORT_CLOSE"`
 * **目的**: シーケンサへリセット制御値を書き込み、通信ポート回線を安全に切断・解放する。
 * **パラメータ定義（完全機能別分離）**:
   * `SUB_HEADER` (`List`, `"サブヘッダ"`, `"F9"`, `"F8"`)
-  * `STATION_NO` (`Text`, `"局番号"`, `"00"`)
-  * `NET_NO` (`Text`, `"ネットワーク番号"`, `"00"`)
-  * `PC_NO` (`Text`, `"PC番号"`, `"FF"`)
+  * `STATION_NO` (`List`, `"局番号"`, `""`, `"00"`, `"01"`, `"02"`, `"03"`)
+  * `NET_NO` (`List`, `"ネットワーク番号"`, `""`, `"00"`, `"01"`, `"02"`)
+  * `PC_NO` (`List`, `"PC番号"`, `""`, `"FF"`, `"00"`, `"01"`, `"02"`)
   * `UNIT_IO` (`Text`, `"要求先ユニットI/O"`, `"00"`)
   * `CMD_WRITE` (`List`, `"書込コマンド"`, `"1401"`, `"1402"`)
   * `SUBCMD` (`List`, `"サブコマンド"`, `"0000"`, `"0001"`, `"0080"`, `"0081"`)
@@ -223,8 +243,9 @@
   * `POINTS` (`Text`, `"アクセス点数"`, `"0001"`)
   * `VAL_RESET` (`Text`, `"復旧初期設定値"`, `"0000"`)
   * `STATUS` (`Work`, `"判定結果"`, `""`)
+  * `RETRY_CNT` (`Work`, `"ポーリング回数"`, `"0"`)
 * **シーケンス手順**:
-  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$$STATION_NO$$NET_NO$$PC_NO$$UNIT_IO$$CMD_WRITE$$SUBCMD$$DEV_TYPE$$ADDR_CTRL$$POINTS$$VAL_RESET$"`
+  1. ステップ 10: `Melsec_P4s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"`
   2. ステップ 20: `Melsec_Res_P4s_R, "ACK", "DUMMY", "STATUS"`
   3. ステップ 30: `Melsec_Close`
   4. ステップ 40: `Exit`
@@ -240,6 +261,8 @@
 - [ ] 形式4（サムチェック付き・CR+LF終端）に合わせて `Melsec_Mode` のプロトコル形式が `"P4"` に設定され、サムチェック異常判定が `"ERROR_SUMCHECK"` となっているか？
 - [ ] すべての `TITLE`, `COMMAND` 行が行頭（第1フィールド）から始まっているか？
 - [ ] すべての `PARAM`, `SEQUENCE` 行が行頭カンマ（`,`）から始まっているか？
+- [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
+- [ ] 【命名規則】コマンド重複エラー防止のため、すべての `COMMAND` 名が `<プロトコル/機器略称>_<操作名>` 形式で一意に命名されているか（汎用単体名 `INIT` / `CLOSE` / `PORT_OPEN` 等を使用していないか）
 - [ ] すべての `PARAM` 行において、第5フィールド（表示名）および第6フィールド（初期値）が省略・欠落せずに明記されているか？
 - [ ] `COMMAND` ブロック配下の `PARAM` 行・`SEQUENCE` 行に行末コメント（`;`）が一切含まれていないか？
 - [ ] コメント行は必ず独立した行（行頭 `;`）として配置されているか？
@@ -256,6 +279,6 @@
 ## ⚙️ プロパティ設定優先およびパラメータ定義規約（必須）
 
 * **プロパティ設定優先（既定動作）**: COM ポート・IP アドレス・ポート番号・通信条件・局番号・PC 番号・スレーブアドレス・ルーティング番号など、プロパティ設定画面で指定できる項目は **プロパティ設定を優先して使用すること** を基本とします。
-* **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"`）。
+* **空欄 "" デフォルトの List 形式**: シーケンス用コマンドのパラメータとして上記項目を定義する場合は、必ず **""（空欄＝プロパティ設定を使用）を先頭デフォルトとした代表値の List 形式** で記述してください（例: `,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"`）。
 * **省略パターンの両対応**: コマンド実行時は、引数自体を記述しない場合（パターン A）と、空文字 ""・空白・Excel 空セルを渡した場合（パターン B）の双方で自動的にプロパティ設定値が適用されます。一時的に別局へアクセスしたい場合のみリストから代表値を選択または直接入力してください。
 * **先頭 "0" 付加による必要桁数の自動補正（通信エラー防止）**: Excel セルへ "00", "01", "0401", "0001", "007FFE" 等を入力すると先頭ゼロが省略される場合があるため、Melsec_P*s_S / Melsec_Res_P*s_R は 1 文字列へ連結せず **各機能要素（サブヘッダ[2]・局番号[2]・NW番号[2]・PC番号[2]・ユニットI/O[2]・コマンド[4]・サブコマンド[4]・デバイス・アドレス[6]・点数[4]・設定値[4]）を個別引数として渡す形式** としてください。コマンド側で空欄時のプロパティ補完と必要桁数への先頭 "0" 付加補正を必ず実行します。

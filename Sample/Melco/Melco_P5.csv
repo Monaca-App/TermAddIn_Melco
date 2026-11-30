@@ -8,35 +8,36 @@ TITLE, "シーケンサデータ収集 (形式5)"
 ; ------------------------------------------------------------------------------
 ; コマンド定義: PORT_OPEN (通信ポート接続)
 ; ------------------------------------------------------------------------------
-COMMAND, "PORT_OPEN"
-,PARAM, BAUD, List, "ボーレート(空欄=プロパティ)", "", "9600", "19200", "38400", "57600", "115200"
-,PARAM, PARITY, List, "パリティ(空欄=プロパティ)", "", "N", "E", "O"
-,PARAM, DATA_BITS, List, "データ長(空欄=プロパティ)", "", "8", "7"
-,PARAM, STOP_BITS, List, "ストップビット(空欄=プロパティ)", "", "1", "2"
-,PARAM, FLOW_CTRL, List, "フロー制御(空欄=プロパティ)", "", "NONE", "RTSCTS", "XONXOFF"
+COMMAND, "MELCO_P5_PORT_OPEN"
+,PARAM, PORT_NAME, List, "COMポート", "", "COM1", "COM3", "COM10", "COM20"
+,PARAM, BAUD, List, "ボーレート", "", "9600", "19200", "38400", "57600", "115200"
+,PARAM, PARITY, List, "パリティ", "", "N", "E", "O"
+,PARAM, DATA_BITS, List, "データ長", "", "8", "7"
+,PARAM, STOP_BITS, List, "ストップビット", "", "1", "2"
+,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
 ,SEQUENCE, 10, Melsec_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "P5"
-,SEQUENCE, 20, Melsec_Open
+,SEQUENCE, 20, Melsec_Open, "$PORT_NAME$"
 ,SEQUENCE, 30, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: READ_START (読み出し開始・初期確認)
 ; ------------------------------------------------------------------------------
-COMMAND, "READ_START", ON
-,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"
-,PARAM, PC_NO, List, "PC番号(空欄=プロパティ)", "", "FF", "00", "01", "02"
-,PARAM, CMD_READ, List, "読出コマンド(LE)", "0104", "0304"
-,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "0114", "0214"
-,PARAM, SUBCMD, List, "サブコマンド(LE)", "0000", "0100", "8000", "8100"
+COMMAND, "MELCO_P5_READ_START", ON
+,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"
+,PARAM, PC_NO, List, "PC番号", "", "FF", "00", "01", "02"
+,PARAM, CMD_READ, List, "読出コマンド(LE)", "01/04", "03/04"
+,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "01/14", "02/14"
+,PARAM, SUBCMD, List, "サブコマンド(LE)", "00/00", "01/00", "80/00", "81/00"
 ,PARAM, DEV_CODE, List, "デバイスコード", "B0", "A8", "B4", "AF", "A9", "B5", "C2", "C5", "90", "92", "93", "94", "A0", "9C", "9D", "C1", "C4"
-,PARAM, ADDR_STATUS, Text, "状態確認アドレス(LE)", "FE7F00"
-,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF7F00"
-,PARAM, POINTS, Text, "アクセス点数(LE)", "0100"
-,PARAM, VAL_INIT_CTRL, Text, "初期確認設定値(LE)", "0400"
+,PARAM, ADDR_STATUS, Text, "状態確認アドレス(LE)", "FE/7F/00"
+,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF/7F/00"
+,PARAM, POINTS, Text, "アクセス点数(LE)", "01/00"
+,PARAM, VAL_INIT_CTRL, Text, "初期確認設定値", "04/00"
 ,PARAM, STATUS, Work, "判定結果", ""
-,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$"
+,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_STATUS$", "$POINTS$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS", "DEC"
-,SEQUENCE, 30, Judge, EQU, "$STATUS$", "0x0000", #ERR_EXIT#
-,SEQUENCE, 40, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
+,SEQUENCE, 30, Judge, EQU, "$STATUS$", "0", #ERR_EXIT#
+,SEQUENCE, 40, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_INIT_CTRL$"
 ,SEQUENCE, 50, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
 ,SEQUENCE, 60, Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#
 ,SEQUENCE, 70, Exit
@@ -45,74 +46,99 @@ COMMAND, "READ_START", ON
 ; ------------------------------------------------------------------------------
 ; コマンド定義: NUM_READ (数値データ読み出し)
 ; ------------------------------------------------------------------------------
-COMMAND, "NUM_READ", "RESULT_DATA"
-,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"
-,PARAM, PC_NO, List, "PC番号(空欄=プロパティ)", "", "FF", "00", "01", "02"
-,PARAM, CMD_READ, List, "読出コマンド(LE)", "0104", "0304"
-,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "0114", "0214"
-,PARAM, SUBCMD, List, "サブコマンド(LE)", "0000", "0100", "8000", "8100"
+COMMAND, "MELCO_P5_NUM_READ", "RESULT_DATA"
+,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"
+,PARAM, PC_NO, List, "PC番号", "", "FF", "00", "01", "02"
+,PARAM, CMD_READ, List, "読出コマンド(LE)", "01/04", "03/04"
+,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "01/14", "02/14"
+,PARAM, SUBCMD, List, "サブコマンド(LE)", "00/00", "01/00", "80/00", "81/00"
 ,PARAM, DEV_CODE, List, "デバイスコード", "B0", "A8", "B4", "AF", "A9", "B5", "C2", "C5", "90", "92", "93", "94", "A0", "9C", "9D", "C1", "C4"
-,PARAM, DEV_ADDR, Text, "読出デバイス番号(LE)", "208000"
-,PARAM, POINTS, Text, "読出点数(LE)", "0100"
-,PARAM, ADDR_CTRL, Text, "復旧制御アドレス(LE)", "FF7F00"
-,PARAM, VAL_RECOVERY, Text, "復旧制御設定値(LE)", "0200"
+,PARAM, DEV_ADDR, Text, "読出デバイス番号(LE)", "20/80/00"
+,PARAM, POINTS, Text, "読出点数(LE)", "01/00"
+,PARAM, ADDR_CTRL, Text, "復旧制御アドレス(LE)", "FF/7F/00"
+,PARAM, VAL_RECOVERY, Text, "復旧制御設定値(LE)", "02/00"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
-,SEQUENCE, #RETRY#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$"
-,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "RESULT_DATA", "DEC"
-,SEQUENCE, 30, Judge, NEQ, "$RESULT_DATA$", "ERROR_SUMCHECK", #RETRY_FAIL#
+,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, #RETRY#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$DEV_ADDR$", "$POINTS$"
+,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "RAW_VAL", "DEC"
+,SEQUENCE, 30, Judge, NEQ, "$RAW_VAL$", "ERROR_SUMCHECK", #RETRY_FAIL#
+,SEQUENCE, 32, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 34, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 36, Jump, #FINISH#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 40, Exit
-,SEQUENCE, #RETRY_FAIL#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
-,SEQUENCE, 60, Melsec_Res_P5s_R, "$STATION_NO$", "RESULT_DATA"
-,SEQUENCE, 70, Judge, EQU, "$RESULT_DATA$", "ACK", #RETRY#
+,SEQUENCE, #RETRY_FAIL#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"
+,SEQUENCE, 60, Melsec_Res_P5s_R, "$STATION_NO$", "RAW_VAL"
+,SEQUENCE, 70, Judge, EQU, "$RAW_VAL$", "ACK", #RETRY#
+,SEQUENCE, 75, Time_Stamp, false
 ,SEQUENCE, 80, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: REG_READ (レジスタ一括読み出し)
 ; ------------------------------------------------------------------------------
-COMMAND, "REG_READ", "RESULT_DATA"
-,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"
-,PARAM, PC_NO, List, "PC番号(空欄=プロパティ)", "", "FF", "00", "01", "02"
-,PARAM, CMD_READ, List, "読出コマンド(LE)", "0104", "0304"
-,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "0114", "0214"
-,PARAM, SUBCMD, List, "サブコマンド(LE)", "0000", "0100", "8000", "8100"
+COMMAND, "MELCO_P5_REG_READ", "RESULT_DATA"
+,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"
+,PARAM, PC_NO, List, "PC番号", "", "FF", "00", "01", "02"
+,PARAM, CMD_READ, List, "読出コマンド(LE)", "01/04", "03/04"
+,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "01/14", "02/14"
+,PARAM, SUBCMD, List, "サブコマンド(LE)", "00/00", "01/00", "80/00", "81/00"
 ,PARAM, DEV_CODE, List, "デバイスコード", "B0", "A8", "B4", "AF", "A9", "B5", "C2", "C5", "90", "92", "93", "94", "A0", "9C", "9D", "C1", "C4"
-,PARAM, DEV_ADDR, Text, "読出デバイス番号(LE)", "208000"
-,PARAM, POINTS, Text, "読出点数(LE)", "0100"
-,PARAM, ADDR_CTRL, Text, "復旧制御アドレス(LE)", "FF7F00"
-,PARAM, VAL_RECOVERY, Text, "復旧制御設定値(LE)", "0200"
+,PARAM, DEV_ADDR, Text, "読出デバイス番号(LE)", "20/80/00"
+,PARAM, POINTS, Text, "読出点数(LE)", "01/00"
+,PARAM, ADDR_CTRL, Text, "復旧制御アドレス(LE)", "FF/7F/00"
+,PARAM, VAL_RECOVERY, Text, "復旧制御設定値(LE)", "02/00"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "レジスタデータ", ""
-,SEQUENCE, #READ_START#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$"
-,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "RESULT_DATA", "HEX"
-,SEQUENCE, 30, Judge, NEQ, "$RESULT_DATA$", "ERROR_SUMCHECK", #ERR_RECOVERY#
+,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, #READ_START#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$DEV_ADDR$", "$POINTS$"
+,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "RAW_VAL", "HEX"
+,SEQUENCE, 30, Judge, NEQ, "$RAW_VAL$", "ERROR_SUMCHECK", #ERR_RECOVERY#
+,SEQUENCE, 32, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 34, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 36, Jump, #FINISH#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 40, Exit
-,SEQUENCE, #ERR_RECOVERY#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
-,SEQUENCE, 60, Melsec_Res_P5s_R, "$STATION_NO$", "RESULT_DATA"
-,SEQUENCE, 70, Judge, EQU, "$RESULT_DATA$", "ACK", #READ_START#
+,SEQUENCE, #ERR_RECOVERY#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"
+,SEQUENCE, 60, Melsec_Res_P5s_R, "$STATION_NO$", "RAW_VAL"
+,SEQUENCE, 70, Judge, EQU, "$RAW_VAL$", "ACK", #READ_START#
+,SEQUENCE, 75, Time_Stamp, false
 ,SEQUENCE, 80, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: READ_END (読み出し終了・復旧)
 ; ------------------------------------------------------------------------------
-COMMAND, "READ_END", ON
-,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"
-,PARAM, PC_NO, List, "PC番号(空欄=プロパティ)", "", "FF", "00", "01", "02"
-,PARAM, CMD_READ, List, "読出コマンド(LE)", "0104", "0304"
-,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "0114", "0214"
-,PARAM, SUBCMD, List, "サブコマンド(LE)", "0000", "0100", "8000", "8100"
+COMMAND, "MELCO_P5_READ_END", ON
+,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"
+,PARAM, PC_NO, List, "PC番号", "", "FF", "00", "01", "02"
+,PARAM, CMD_READ, List, "読出コマンド(LE)", "01/04", "03/04"
+,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "01/14", "02/14"
+,PARAM, SUBCMD, List, "サブコマンド(LE)", "00/00", "01/00", "80/00", "81/00"
 ,PARAM, DEV_CODE, List, "デバイスコード", "B0", "A8", "B4", "AF", "A9", "B5", "C2", "C5", "90", "92", "93", "94", "A0", "9C", "9D", "C1", "C4"
-,PARAM, ADDR_STATUS, Text, "状態確認アドレス(LE)", "FE7F00"
-,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF7F00"
-,PARAM, POINTS, Text, "アクセス点数(LE)", "0100"
-,PARAM, VAL_FINISH_1, Text, "終了処理設定値1(LE)", "0100"
-,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "0000"
+,PARAM, ADDR_STATUS, Text, "状態確認アドレス(LE)", "FE/7F/00"
+,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF/7F/00"
+,PARAM, POINTS, Text, "アクセス点数(LE)", "01/00"
+,PARAM, VAL_FINISH_1, Text, "終了処理設定値1(LE)", "01/00"
+,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "00/00"
 ,PARAM, STATUS, Work, "判定結果", ""
-,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
+,PARAM, RETRY_CNT, Work, "ポーリング回数", "0"
+,SEQUENCE, 5, Param_Set, "MELCO_P5_READ_END", "0", "RETRY_CNT"
+,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_FINISH_1$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
 ,SEQUENCE, 30, Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#
-,SEQUENCE, #CHECK_LOOP#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$"
+,SEQUENCE, #CHECK_LOOP#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_STATUS$", "$POINTS$"
 ,SEQUENCE, 50, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS", "DEC"
-,SEQUENCE, 60, Judge, EQU, "$STATUS$", "0x0001", #CHECK_LOOP#
-,SEQUENCE, 70, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
+,SEQUENCE, 60, Judge, EQU, "$STATUS$", "1", #CHECK_RETRY#
+,SEQUENCE, 65, Jump, #SEND_RESET#
+,SEQUENCE, #CHECK_RETRY#, Param_Add, "MELCO_P5_READ_END", "RETRY_CNT", "1"
+,SEQUENCE, 67, Judge, LT, $RETRY_CNT$, 5, #ERR_EXIT#
+,SEQUENCE, 68, Wait, 100
+,SEQUENCE, 69, Jump, #CHECK_LOOP#
+,SEQUENCE, #SEND_RESET#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"
 ,SEQUENCE, 80, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
 ,SEQUENCE, 90, Judge, EQU, "$STATUS$", "ACK", #ERR_EXIT#
 ,SEQUENCE, 100, Exit
@@ -121,17 +147,17 @@ COMMAND, "READ_END", ON
 ; ------------------------------------------------------------------------------
 ; コマンド定義: PORT_CLOSE (通信ポート切断)
 ; ------------------------------------------------------------------------------
-COMMAND, "PORT_CLOSE"
-,PARAM, STATION_NO, List, "局番号(空欄=プロパティ)", "", "00", "01", "02", "03"
-,PARAM, PC_NO, List, "PC番号(空欄=プロパティ)", "", "FF", "00", "01", "02"
-,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "0114", "0214"
-,PARAM, SUBCMD, List, "サブコマンド(LE)", "0000", "0100", "8000", "8100"
+COMMAND, "MELCO_P5_PORT_CLOSE"
+,PARAM, STATION_NO, List, "局番号", "", "00", "01", "02", "03"
+,PARAM, PC_NO, List, "PC番号", "", "FF", "00", "01", "02"
+,PARAM, CMD_WRITE, List, "書込コマンド(LE)", "01/14", "02/14"
+,PARAM, SUBCMD, List, "サブコマンド(LE)", "00/00", "01/00", "80/00", "81/00"
 ,PARAM, DEV_CODE, List, "デバイスコード", "B0", "A8", "B4", "AF", "A9", "B5", "C2", "C5", "90", "92", "93", "94", "A0", "9C", "9D", "C1", "C4"
-,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF7F00"
-,PARAM, POINTS, Text, "アクセス点数(LE)", "0100"
-,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "0000"
+,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス(LE)", "FF/7F/00"
+,PARAM, POINTS, Text, "アクセス点数(LE)", "01/00"
+,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "00/00"
 ,PARAM, STATUS, Work, "判定結果", ""
-,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$2$", "$SUBCMD$", "$DEV_CODE$", "$3$", "$POINTS$", "$4$"
+,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
 ,SEQUENCE, 30, Melsec_Close
 ,SEQUENCE, 40, Exit
