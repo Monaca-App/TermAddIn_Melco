@@ -49,11 +49,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「MELSEC」タブ** が表示されます。
 
-![TermAddIn_Melco 通信設定画面](./Manual/Melco/images/term_properties_melco.svg)
+![TermAddIn_Melco 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/Melco/images/term_properties_melco.svg)
 
 * **計算機リンク通信条件**: 接続ポート、ボーレート・フレーム条件、制御手順（形式 1〜5）、局番・PC 番号・メッセージ待ち時間・サムチェック有無を設定します。
 * **仮想 PLC 連携**: `TermEmulator` の MELSEC 計算機リンク仮想スレーブと組み合わせることで、実機 PLC なしでプロトコル検証が行えます。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Melco アドイン取扱説明書](./Manual/Melco/Melco取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Melco アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melco取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（全 23 コマンド）
@@ -62,33 +62,33 @@ TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections
 
 ### 高水準 PLC デバイスアクセス・診断コマンド（5 コマンド） ⭐ 推奨
 
-電文プロトコルフレーム（ヘッダ・フッタ・サムチェック）を意識することなく、デバイス名（`D100` や `M0` など）を指定して直接アクセスできます。通信プロトコル形式は [Melsec_Mode](./Manual/Melco/Melsec_Mode.Md) で指定した ASCII 形式（`P1` 〜 `P4`）に自動追従します（形式 5 バイナリ通信は下表の `Melsec_P5s_S` / `Melsec_P5s_R` を使用します）。
+電文プロトコルフレーム（ヘッダ・フッタ・サムチェック）を意識することなく、デバイス名（`D100` や `M0` など）を指定して直接アクセスできます。通信プロトコル形式は [Melsec_Mode](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Mode.Md) で指定した ASCII 形式（`P1` 〜 `P4`）に自動追従します（形式 5 バイナリ通信は下表の `Melsec_P5s_S` / `Melsec_P5s_R` を使用します）。
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Melsec_ReadWord`** | `Melsec_ReadWord, "<デバイス>", "<点数>", "<格納先>", "[DEC/HEX]", "[局番]"` | ワードデバイス（D, W, R 等）の一括読み出し | [詳細説明](./Manual/Melco/Melsec_ReadWord.Md) |
-| **`Melsec_WriteWord`** | `Melsec_WriteWord, "<デバイス>", "<点数>", "<書込値>", "[局番]"` | ワードデバイス（D, W, R 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteWord.Md) |
-| **`Melsec_ReadBit`** | `Melsec_ReadBit, "<デバイス>", "<点数>", "<格納先>", "[局番]"` | ビットデバイス（X, Y, M, L, F, V 等）の一括読み出し | [詳細説明](./Manual/Melco/Melsec_ReadBit.Md) |
-| **`Melsec_WriteBit`** | `Melsec_WriteBit, "<デバイス>", "<点数>", "<ビット列>", "[局番]"` | ビットデバイス（Y, M, L, B 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteBit.Md) |
-| **`Melsec_Loopback`** | `Melsec_Loopback, "<テスト文字列>", "[格納先]", "[局番]"` | シーケンサ通信回線の折り返し通信診断（ループバックテスト `BT`） | [詳細説明](./Manual/Melco/Melsec_Loopback.Md) |
+| **`Melsec_ReadWord`** | `Melsec_ReadWord, "<デバイス>", "<点数>", "<格納先>", "[DEC/HEX]", "[局番]"` | ワードデバイス（D, W, R 等）の一括読み出し | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_ReadWord.Md) |
+| **`Melsec_WriteWord`** | `Melsec_WriteWord, "<デバイス>", "<点数>", "<書込値>", "[局番]"` | ワードデバイス（D, W, R 等）の一括書き込み | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_WriteWord.Md) |
+| **`Melsec_ReadBit`** | `Melsec_ReadBit, "<デバイス>", "<点数>", "<格納先>", "[局番]"` | ビットデバイス（X, Y, M, L, F, V 等）の一括読み出し | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_ReadBit.Md) |
+| **`Melsec_WriteBit`** | `Melsec_WriteBit, "<デバイス>", "<点数>", "<ビット列>", "[局番]"` | ビットデバイス（Y, M, L, B 等）の一括書き込み | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_WriteBit.Md) |
+| **`Melsec_Loopback`** | `Melsec_Loopback, "<テスト文字列>", "[格納先]", "[局番]"` | シーケンサ通信回線の折り返し通信診断（ループバックテスト `BT`） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Loopback.Md) |
 
 ### 回線制御・通信条件設定コマンド（3 コマンド）
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Melsec_Open`** | `Melsec_Open` | MELSEC 通信回線をオープンし送受信監視を開始 | [詳細説明](./Manual/Melco/Melsec_Open.Md) |
-| **`Melsec_Close`** | `Melsec_Close` | MELSEC 通信回線を安全に切断・リソース解放 | [詳細説明](./Manual/Melco/Melsec_Close.Md) |
-| **`Melsec_Mode`** | `Melsec_Mode, "<設定1>", "[設定2]", "[形式: P1〜P5]"` | プロトコル形式（P1〜P5）や通信条件の動的設定 | [詳細説明](./Manual/Melco/Melsec_Mode.Md) |
+| **`Melsec_Open`** | `Melsec_Open` | MELSEC 通信回線をオープンし送受信監視を開始 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Open.Md) |
+| **`Melsec_Close`** | `Melsec_Close` | MELSEC 通信回線を安全に切断・リソース解放 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Close.Md) |
+| **`Melsec_Mode`** | `Melsec_Mode, "<設定1>", "[設定2]", "[形式: P1〜P5]"` | プロトコル形式（P1〜P5）や通信条件の動的設定 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Mode.Md) |
 
 ### 計算機リンク形式別 送受信コマンド（15 コマンド）
 
 | プロトコル形式 | 送信コマンド | 要求受信コマンド | 応答受信・抽出コマンド |
 | :--- | :--- | :--- | :--- |
-| **形式 1** （対話＋サムチェック） | [**`Melsec_P1s_S`**](./Manual/Melco/Melsec_P1s_S.Md) | [**`Melsec_P1s_R`**](./Manual/Melco/Melsec_P1s_R.Md) | [**`Melsec_Res_P1s_R`**](./Manual/Melco/Melsec_Res_P1s_R.Md) |
-| **形式 2** （対話・サムチェックなし） | [**`Melsec_P2s_S`**](./Manual/Melco/Melsec_P2s_S.Md) | [**`Melsec_P2s_R`**](./Manual/Melco/Melsec_P2s_R.Md) | [**`Melsec_Res_P2s_R`**](./Manual/Melco/Melsec_Res_P2s_R.Md) |
-| **形式 3** （CR/LF終端・サムチェックなし） | [**`Melsec_P3s_S`**](./Manual/Melco/Melsec_P3s_S.Md) | [**`Melsec_P3s_R`**](./Manual/Melco/Melsec_P3s_R.Md) | [**`Melsec_Res_P3s_R`**](./Manual/Melco/Melsec_Res_P3s_R.Md) |
-| **形式 4** （CR/LF終端＋サムチェック） | [**`Melsec_P4s_S`**](./Manual/Melco/Melsec_P4s_S.Md) | [**`Melsec_P4s_R`**](./Manual/Melco/Melsec_P4s_R.Md) | [**`Melsec_Res_P4s_R`**](./Manual/Melco/Melsec_Res_P4s_R.Md) |
-| **形式 5** （高速バイナリ通信） | [**`Melsec_P5s_S`**](./Manual/Melco/Melsec_P5s_S.Md) | [**`Melsec_P5s_R`**](./Manual/Melco/Melsec_P5s_R.Md) | [**`Melsec_Res_P5s_R`**](./Manual/Melco/Melsec_Res_P5s_R.Md) |
+| **形式 1** （対話＋サムチェック） | [**`Melsec_P1s_S`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P1s_S.Md) | [**`Melsec_P1s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P1s_R.Md) | [**`Melsec_Res_P1s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Res_P1s_R.Md) |
+| **形式 2** （対話・サムチェックなし） | [**`Melsec_P2s_S`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P2s_S.Md) | [**`Melsec_P2s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P2s_R.Md) | [**`Melsec_Res_P2s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Res_P2s_R.Md) |
+| **形式 3** （CR/LF終端・サムチェックなし） | [**`Melsec_P3s_S`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P3s_S.Md) | [**`Melsec_P3s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P3s_R.Md) | [**`Melsec_Res_P3s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Res_P3s_R.Md) |
+| **形式 4** （CR/LF終端＋サムチェック） | [**`Melsec_P4s_S`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P4s_S.Md) | [**`Melsec_P4s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P4s_R.Md) | [**`Melsec_Res_P4s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Res_P4s_R.Md) |
+| **形式 5** （高速バイナリ通信） | [**`Melsec_P5s_S`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P5s_S.Md) | [**`Melsec_P5s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_P5s_R.Md) | [**`Melsec_Res_P5s_R`**](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Melco/Melsec_Res_P5s_R.Md) |
 
 ---
 

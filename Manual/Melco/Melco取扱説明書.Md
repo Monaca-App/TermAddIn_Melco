@@ -1,7 +1,7 @@
 ﻿# Melco（三菱電機 MELSEC 計算機リンク）アドイン取扱説明書
 
-👉 [← TermAddIn_Melco 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_Melco 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
@@ -42,7 +42,7 @@
 
 ### `Melco` と `MelcoMC` の違い（どちらを使うべきか）
 * **シリアルケーブル（RS-232C / RS-422）で繋ぐ場合** ➔ 本書（ **`Melco`：計算機リンク** ）を使います。既存設備やシリアル通信ユニット（QJ71C24N、FX 計算機リンク等）向けです。
-* **LAN ケーブル（Ethernet）で繋ぐ場合** ➔ **[MelcoMC（MC プロトコル 3E）](../MelcoMC/MelcoMC取扱説明書.Md)** を使います。
+* **LAN ケーブル（Ethernet）で繋ぐ場合** ➔ **[MelcoMC（MC プロトコル 3E）](https://github.com/Monaca-App/TermAddIn_MelcoMC/blob/main/Manual/MelcoMC/MelcoMC取扱説明書.Md)** を使います。
 
 ### 設定の妥当性を判断するためのチェックポイント
 三菱シーケンサの計算機リンクは、PLC 側の設計ツール（GX Works2 / GX Works3 の「シリアルコミュニケーションユニット設定」）と以下を一致させる必要があります。
