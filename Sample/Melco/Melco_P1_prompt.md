@@ -12,10 +12,10 @@
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`（Term マクロスクリプト取扱説明書 兼 AI自動生成指示書）
 2. **通信・プロトコル個別仕様（Melco 専用コマンドセット）**
-   * `Manual/Apr/TermAddIn/Melco/Melsec_Mode.Md`（MELSEC 計算機リンク通信条件・プロトコル形式設定）
-   * `Manual/Apr/TermAddIn/Melco/Melsec_Open.Md` / `Manual/Apr/TermAddIn/Melco/Melsec_Close.Md`（MELSEC 通信回線接続・切断）
-   * `Manual/Apr/TermAddIn/Melco/Melsec_P1s_S.Md`（MELSEC プロトコル1 コマンド送信）
-   * `Manual/Apr/TermAddIn/Melco/Melsec_Res_P1s_R.Md`（MELSEC プロトコル1 応答受信）
+   * `Manual/Apr/TermAddIn/PLC/Melco/Melsec_Mode.Md`（MELSEC 計算機リンク通信条件・プロトコル形式設定）
+   * `Manual/Apr/TermAddIn/PLC/Melco/Melsec_Open.Md` / `Manual/Apr/TermAddIn/PLC/Melco/Melsec_Close.Md`（MELSEC 通信回線接続・切断）
+   * `Manual/Apr/TermAddIn/PLC/Melco/Melsec_P1s_S.Md`（MELSEC プロトコル1 コマンド送信）
+   * `Manual/Apr/TermAddIn/PLC/Melco/Melsec_Res_P1s_R.Md`（MELSEC プロトコル1 応答受信）
    * `Manual/Apr/Core/Sequence/Judge.Md`（比較判定・条件分岐制御）
    * `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Param/Exit.Md`（無条件ジャンプ・終了制御）
 3. **対象通信仕様**

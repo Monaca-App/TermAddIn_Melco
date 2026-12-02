@@ -56,6 +56,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MELSEC** を選択�
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Melco アドイン取扱説明書](./Manual/Melco/Melco取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（全 23 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
@@ -70,7 +71,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MELSEC** を選択�
 | **`Melsec_WriteWord`** | `Melsec_WriteWord, "<デバイス>", "<点数>", "<書込値>", "[局番]"` | ワードデバイス（D, W, R 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteWord.Md) |
 | **`Melsec_ReadBit`** | `Melsec_ReadBit, "<デバイス>", "<点数>", "<格納先>", "[局番]"` | ビットデバイス（X, Y, M, L, F, V 等）の一括読み出し | [詳細説明](./Manual/Melco/Melsec_ReadBit.Md) |
 | **`Melsec_WriteBit`** | `Melsec_WriteBit, "<デバイス>", "<点数>", "<ビット列>", "[局番]"` | ビットデバイス（Y, M, L, B 等）の一括書き込み | [詳細説明](./Manual/Melco/Melsec_WriteBit.Md) |
-| **`Melsec_Loopback`** | `Melsec_Loopback, "<テスト文字列>", "[格納先]", "[局番]"` | シーケンサ通信回線の折り返し通信診断（ループバックテスト `BT`） | [詳細説明](./Manual/Melco/Melsec_Loopback.Md) |
+| **`Melsec_Loopback`** | `Melsec_Loopback, "<テスト文字列>", "[格納先]", "[局番]"` | シーケンサ通信回線の折り返し通信診断（ループバックテスト `TT`） | [詳細説明](./Manual/Melco/Melsec_Loopback.Md) |
 
 ### 回線制御・通信条件設定コマンド（3 コマンド）
 
@@ -126,7 +127,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MELSEC** を選択�
 1. **Microsoft Excel** および **Term** をすべて終了します。
 2. ダウンロードした **`TermAddIn_Melco_Setup.zip`** を展開し、 **`TermAnalysis.Melco/`** フォルダ内の **`setup.exe`** （または **`TermAnalysis.Melco.Setup.msi`** ）を実行します。
    * ※ 管理者権限（UAC 承認）が必要です。
-   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Melco\` へ導入されます。
+   * ※ 拡張 DLL は共通インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Common\`）へ配置され、サンプル資材が `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\PLC\Melco\` へ導入されます。
 3. インストール完了後、Excel（または `Term.exe`）を起動し、メイン画面の **`[通信モード]`** メニューから **`MELSEC`** が選択できることを確認します。
 
 ### アンインストール手順
@@ -158,7 +159,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **MELSEC** を選択�
 ```
 
 ### 同梱サンプル資材（形式 1 〜 形式 5：マクロ・Excel ブック・TermEmulator プロファイル・AI自動生成プロンプト）
-計算機リンクの全 5 形式それぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想 PLC プロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Melco/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Melco\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+計算機リンクの全 5 形式それぞれに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想 PLC プロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Melco/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\PLC\Melco\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 | プロトコル形式 | サンプルマクロ（Shift-JIS CSV） | 実行用 Excel ブック（.xlsx） | TermEmulator プロファイル（.temu.xml） | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |
