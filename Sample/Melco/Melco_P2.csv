@@ -63,17 +63,25 @@ COMMAND, "MELCO_P2_NUM_READ", "RESULT_DATA"
 ,PARAM, POINTS, Text, "読出点数", "0001"
 ,PARAM, ADDR_CTRL, Text, "復旧制御アドレス", "007FFF"
 ,PARAM, VAL_RECOVERY, Text, "復旧制御設定値", "0002"
+,PARAM, COUNT, List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
 ,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 6, Param_Set, "MELCO_P2_NUM_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #RETRY#, Melsec_P2s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"
 ,SEQUENCE, 20, Melsec_Res_P2s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "RAW_VAL", "%X"
 ,SEQUENCE, 30, Judge, NEQ, "$RAW_VAL$", "ERROR_FRAME", #RETRY_FAIL#
 ,SEQUENCE, 32, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
 ,SEQUENCE, 34, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
-,SEQUENCE, 36, Jump, #FINISH#
+,SEQUENCE, 36, Jump, #CHECK_COUNT#
 ,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MELCO_P2_NUM_READ", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #RETRY#
 ,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 40, Exit
 ,SEQUENCE, #RETRY_FAIL#, Melsec_P2s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"
@@ -99,17 +107,25 @@ COMMAND, "MELCO_P2_REG_READ", "RESULT_DATA"
 ,PARAM, POINTS, Text, "読出点数", "0001"
 ,PARAM, ADDR_CTRL, Text, "復旧制御アドレス", "007FFF"
 ,PARAM, VAL_RECOVERY, Text, "復旧制御設定値", "0002"
+,PARAM, COUNT, List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
 ,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "レジスタデータ", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 6, Param_Set, "MELCO_P2_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #READ_START#, Melsec_P2s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"
 ,SEQUENCE, 20, Melsec_Res_P2s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "RAW_VAL", "%X"
 ,SEQUENCE, 30, Judge, NEQ, "$RAW_VAL$", "ERROR_FRAME", #ERR_RECOVERY#
 ,SEQUENCE, 32, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
 ,SEQUENCE, 34, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
-,SEQUENCE, 36, Jump, #FINISH#
+,SEQUENCE, 36, Jump, #CHECK_COUNT#
 ,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MELCO_P2_REG_READ", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #READ_START#
 ,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 40, Exit
 ,SEQUENCE, #ERR_RECOVERY#, Melsec_P2s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RECOVERY$"
