@@ -15,6 +15,7 @@ COMMAND, "MELCO_P5_PORT_OPEN"
 ,PARAM, DATA_BITS, List, "データ長", "", "8", "7"
 ,PARAM, STOP_BITS, List, "ストップビット", "", "1", "2"
 ,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
+
 ,SEQUENCE, 10, Melsec_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "P5"
 ,SEQUENCE, 20, Melsec_Open, "$PORT_NAME$"
 ,SEQUENCE, 30, Exit
@@ -34,6 +35,7 @@ COMMAND, "MELCO_P5_READ_START", ON
 ,PARAM, POINTS, Text, "アクセス点数(LE)", "01/00"
 ,PARAM, VAL_INIT_CTRL, Text, "初期確認設定値", "04/00"
 ,PARAM, STATUS, Work, "判定結果", ""
+
 ,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_STATUS$", "$POINTS$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS", "DEC"
 ,SEQUENCE, 30, Judge, EQU, "$STATUS$", "0", #ERR_EXIT#
@@ -63,6 +65,7 @@ COMMAND, "MELCO_P5_NUM_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MELCO_P5_NUM_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #RETRY#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$DEV_ADDR$", "$POINTS$"
@@ -104,6 +107,7 @@ COMMAND, "MELCO_P5_REG_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "レジスタデータ", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MELCO_P5_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #READ_START#, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_READ$", "$SUBCMD$", "$DEV_CODE$", "$DEV_ADDR$", "$POINTS$"
@@ -142,6 +146,7 @@ COMMAND, "MELCO_P5_READ_END", ON
 ,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "00/00"
 ,PARAM, STATUS, Work, "判定結果", ""
 ,PARAM, RETRY_CNT, Work, "ポーリング回数", "0"
+
 ,SEQUENCE, 5, Param_Set, "MELCO_P5_READ_END", "0", "RETRY_CNT"
 ,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_FINISH_1$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
@@ -173,6 +178,7 @@ COMMAND, "MELCO_P5_PORT_CLOSE"
 ,PARAM, POINTS, Text, "アクセス点数(LE)", "01/00"
 ,PARAM, VAL_RESET, Text, "復旧初期設定値(LE)", "00/00"
 ,PARAM, STATUS, Work, "判定結果", ""
+
 ,SEQUENCE, 10, Melsec_P5s_S, "$STATION_NO$", "$PC_NO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_CODE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"
 ,SEQUENCE, 20, Melsec_Res_P5s_R, "$STATION_NO$", "STATUS"
 ,SEQUENCE, 30, Melsec_Close

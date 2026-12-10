@@ -15,6 +15,7 @@ COMMAND, "MELCO_P3_PORT_OPEN"
 ,PARAM, DATA_BITS, List, "データ長", "", "8", "7"
 ,PARAM, STOP_BITS, List, "ストップビット", "", "1", "2"
 ,PARAM, FLOW_CTRL, List, "フロー制御", "", "NONE", "RTSCTS", "XONXOFF"
+
 ,SEQUENCE, 10, Melsec_Mode, "$BAUD$,$PARITY$,$DATA_BITS$,$STOP_BITS$", "$FLOW_CTRL$", "P3"
 ,SEQUENCE, 20, Melsec_Open, "$PORT_NAME$"
 ,SEQUENCE, 30, Exit
@@ -37,6 +38,7 @@ COMMAND, "MELCO_P3_READ_START", ON
 ,PARAM, POINTS, Text, "アクセス点数", "0001"
 ,PARAM, VAL_INIT_CTRL, Text, "初期確認設定値", "0004"
 ,PARAM, STATUS, Work, "判定結果", ""
+
 ,SEQUENCE, 10, Melsec_P3s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_STATUS$", "$POINTS$"
 ,SEQUENCE, 20, Melsec_Res_P3s_R, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$POINTS$", "STATUS"
 ,SEQUENCE, 30, Judge, EQU, "$STATUS$", "0x0000", #ERR_EXIT#
@@ -69,6 +71,7 @@ COMMAND, "MELCO_P3_NUM_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MELCO_P3_NUM_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #RETRY#, Melsec_P3s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"
@@ -113,6 +116,7 @@ COMMAND, "MELCO_P3_REG_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "レジスタデータ", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "MELCO_P3_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #READ_START#, Melsec_P3s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_READ$", "$SUBCMD$", "$DEV_TYPE$", "$DEV_ADDR$", "$POINTS$"
@@ -154,6 +158,7 @@ COMMAND, "MELCO_P3_READ_END", ON
 ,PARAM, VAL_RESET, Text, "復旧初期設定値", "0000"
 ,PARAM, STATUS, Work, "判定結果", ""
 ,PARAM, RETRY_CNT, Work, "ポーリング回数", "0"
+
 ,SEQUENCE, 5, Param_Set, "MELCO_P3_READ_END", "0", "RETRY_CNT"
 ,SEQUENCE, 10, Melsec_P3s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_FINISH_1$"
 ,SEQUENCE, 20, Melsec_Res_P3s_R, "ACK", "DUMMY", "STATUS"
@@ -188,6 +193,7 @@ COMMAND, "MELCO_P3_PORT_CLOSE"
 ,PARAM, POINTS, Text, "アクセス点数", "0001"
 ,PARAM, VAL_RESET, Text, "復旧初期設定値", "0000"
 ,PARAM, STATUS, Work, "判定結果", ""
+
 ,SEQUENCE, 10, Melsec_P3s_S, "$SUB_HEADER$", "$STATION_NO$", "$NET_NO$", "$PC_NO$", "$UNIT_IO$", "$CMD_WRITE$", "$SUBCMD$", "$DEV_TYPE$", "$ADDR_CTRL$", "$POINTS$", "$VAL_RESET$"
 ,SEQUENCE, 20, Melsec_Res_P3s_R, "ACK", "DUMMY", "STATUS"
 ,SEQUENCE, 30, Melsec_Close
